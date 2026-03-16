@@ -1,0 +1,25 @@
+﻿@model Tasks
+<div style="padding: 20px;">
+    <h1>Edit Task</h1>
+    <form method="post" action="/Create/Edit">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <div style="margin-bottom: 15px;">
+            <label for="name" style="display: block; font-weight: bold;">Title</label>
+            <input type="text" id="name" name="Title" value="@Model.Title" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" required />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="description" style="display: block; font-weight: bold;">Description</label>
+            <textarea id="description" name="Description" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" rows="3">@Model?.Description</textarea>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="deadline" style="display: block; font-weight: bold;">Deadline</label>
+            <input type="datetime-local" id="deadline" name="Deadline" value="@Model?.Deadline.ToString("yyyy-MM-ddTHH:mm")" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        </div>
+
+        <button type="submit" style="background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer;">
+            Create
+        </button>
+    </form>
+</div>
